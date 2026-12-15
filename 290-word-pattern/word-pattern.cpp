@@ -24,21 +24,21 @@ public:
             }
         }
 
-        set<char>s1;
-        set<string>s2;
+        // set<char>s1;
+        // set<string>s2;
 
-        for(int i=0; i<pattern.size(); i++)
-        {
-            s1.insert(pattern[i]);
-        }
+        // for(int i=0; i<pattern.size(); i++)
+        // {
+        //     s1.insert(pattern[i]);
+        // }
 
-        for(int i=0; i<w.size(); i++)
-        {
-            s2.insert(w[i]);
-        }
+        // for(int i=0; i<w.size(); i++)
+        // {
+        //     s2.insert(w[i]);
+        // }
 
-        if(s1.size()!=s2.size())
-        return false;
+        // if(s1.size()!=s2.size())
+        // return false;
 
         if(pattern.size()!=w.size())
         return false;
@@ -57,6 +57,23 @@ public:
             else
             {
                 m[pattern[i]]=w[i];
+            }
+        }
+
+        map<string, char>m2;
+
+        for(int i=0; i<w.size(); i++)
+        {
+            if(m2.find(w[i])!=m2.end())
+            {
+                if(m2[w[i]]!=pattern[i])
+                return false;
+
+            }
+
+            else
+            {
+                m2[w[i]]=pattern[i];
             }
         }
 
