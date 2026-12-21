@@ -2,34 +2,32 @@ class Solution {
 public:
     vector<int> topKFrequent(vector<int>& nums, int k) {
 
-        map<int, int>m;
+        unordered_map<int, int>m;
 
         for(int i=0; i<nums.size(); i++)
         {
             m[nums[i]]++;
         }
 
-        vector<pair<int, int>>p;
+        vector<pair<int, int>>v;
 
         for(auto i:m)
         {
-            p.push_back({i.second, i.first});
+            v.push_back({i.second, i.first});
         }
 
-        sort(p.begin(), p.end());
+        sort(v.begin(), v.end());
+        reverse(v.begin(), v.end());
 
-        vector<int>v;
+        vector<int>ans;
 
-        for(int i=p.size()-1; i>=0; i--)
+        for(int i=0; i<k; i++)
         {
-            if(k==0)
-            break;
-
-            v.push_back(p[i].second);
-            k--;
+            ans.push_back(v[i].second);
         }
 
-        return v;
+    
+        return ans;
         
     }
 };
